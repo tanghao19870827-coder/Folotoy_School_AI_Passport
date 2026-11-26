@@ -1,0 +1,2 @@
+# Folotoy_School_AI_Passport
+这是Folotoy出品的AI Passport的一个工牌项目。可设置为更适合学校学生使用的工牌。同时支持本地电脑token查询、电脑性能监测、deepseek等余额的查询（包括中转站）。

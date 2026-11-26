@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.companion-env/
+.venv/
+*.sqlite3
+key-wallet.json
+firmware/build*/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+*.elf
+*.map
+*.bin
+*.zip

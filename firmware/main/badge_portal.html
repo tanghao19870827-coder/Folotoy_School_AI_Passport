@@ -1,0 +1,290 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name=theme-color content=#f2f3ee><title>工牌资料设置</title>
+<style>
+:root{--bg:#f2f3ee;--card:#fff;--ink:#16241c;--muted:#6b756d;--line:#e3e6de;--field:#f6f7f3;--green:#1f5c3f;--green-dark:#16472f;--tint:#e6efe6;--error:#a12c23;--r:16px;--r-s:12px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;accent-color:var(--green);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.shell{max-width:480px;margin:auto;padding:18px 16px 32px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px}
+h1{font-size:24px;line-height:1.25;margin:22px 0 6px;font-weight:700}
+.intro{color:var(--muted);font-size:14px;margin:0 0 14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500;background:var(--tint);color:var(--green)}
+.pill.bad{background:#f7e4df;color:var(--error)}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin:12px 0;box-shadow:0 1px 0 rgba(22,36,28,.04)}
+.field+.field{margin-top:14px}
+label,.field-title{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,select{width:100%;min-height:48px;border:1px solid transparent;border-radius:var(--r-s);padding:12px 14px;background:var(--field);color:var(--ink);font:inherit;-webkit-appearance:none;appearance:none}
+input:focus,select:focus{border-color:var(--green);background:#fff;outline:none}
+input::placeholder{color:#9aa39b}
+.row{display:flex;align-items:center;gap:10px}.row select{flex:1;min-width:0}.row button{white-space:nowrap}
+button{font:inherit;cursor:pointer;border:0;touch-action:manipulation}
+.primary,.secondary{display:block;width:100%;min-height:52px;padding:12px 18px;border-radius:var(--r-s);font-weight:600;font-size:16px}
+.primary{background:var(--green);color:#fff}
+.secondary{background:var(--tint);color:var(--green);min-height:46px}.secondary+.secondary{margin-top:10px}
+.text-button{background:none;color:var(--green);padding:8px 0;min-height:40px;font-size:14px;font-weight:500}
+.help{color:var(--muted);font-size:12.5px;margin-top:6px}
+.status{font-size:13.5px;margin:12px 2px;overflow-wrap:anywhere;color:var(--green)}.status[data-error=true]{color:var(--error)}
+.actions{margin-top:20px}
+.note{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.file-pick{display:block;padding:14px;border:1.5px dashed #b9c6b9;border-radius:var(--r-s);background:var(--field)}
+.file-pick label{color:var(--ink);margin:0 0 8px}
+input[type=file]{display:block;width:100%;min-height:44px;font-size:14px;cursor:pointer}
+input::file-selector-button{min-height:40px;border:0;background:var(--green);color:#fff;padding:8px 14px;border-radius:9px;margin-right:10px;font:inherit;font-size:14px}
+.preview{display:flex;gap:14px;align-items:center;margin-top:12px}
+.preview img{width:90px;height:120px;object-fit:contain;background:#050607;border-radius:6px}
+.preview img.qr{width:90px;height:120px}
+.preview .col{flex:1;min-width:0}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:10px}.check input{width:auto;min-height:auto;accent-color:var(--green)}
+.crop{padding:14px;border:1px solid var(--line);border-radius:var(--r-s);background:#fff;margin-top:12px}
+.crop canvas{display:block;max-width:100%;height:auto;margin:0 auto 10px;background:#050607;border-radius:6px}
+.crop label{font-size:12.5px}
+.crop input[type=range]{min-height:auto;padding:0;margin:2px 0 10px}
+.crop .actions{display:flex;gap:10px;margin-top:6px}.crop .actions button{min-height:46px;margin:0}
+.step-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:18px 0 12px}
+.step-nav button{min-height:42px;border-radius:var(--r-s);background:#e8ebe5;color:var(--muted);font-size:14px;font-weight:600}
+.step-nav button[aria-current=step]{background:var(--green);color:#fff}
+.step-actions{display:flex;gap:10px;margin-top:16px}.step-actions button{flex:1;margin:0}
+.preview canvas{width:90px;height:120px;object-fit:contain;background:#050607;border-radius:6px}
+.location-search{margin-top:8px}
+</style></head><body><main class=shell>
+<div class=brand>AI 护照 · 工牌设置</div>
+<div class=pills><span class=pill id=wifi-state>Wi-Fi 读取中</span><span class=pill id=weather-state>天气读取中</span></div>
+<h1>初始设置</h1>
+<p class=intro>资料、网络、名片与校徽设置</p>
+<nav class=step-nav aria-label=设置步骤>
+ <button type=button data-step=0 aria-current=step>网络与地点</button>
+ <button type=button data-step=1>资料与头像</button>
+ <button type=button data-step=2>个人名片</button>
+ <button type=button data-step=3>主页校徽</button>
+</nav>
+
+<section class=step-panel id=step-profile data-step=1 hidden>
+<div class=card>
+ <div class=field><label for=name>姓名</label><input id=name maxlength=8></div>
+ <div class=field><label for=english>英文名</label><input id=english maxlength=14></div>
+ <div class=field><label for=id>学号</label><input id=id maxlength=14></div>
+ <div class=field><label for=phone>电话</label><input id=phone maxlength=31></div>
+ <div class=field><label for=email>邮箱</label><input id=email type=email maxlength=79></div>
+ <div class=field><label for=institute>学院</label><input id=institute maxlength=16></div>
+ <div class=field><label for=degree>学位</label><input id=degree maxlength=16></div>
+</div>
+
+
+<div class=card>
+ <div class=field-title>头像</div>
+ <div class=preview><img id=preview alt=头像><div class=col>
+   <button type=button class=secondary id=pick>上传头像</button>
+   <label class=check><input id=remove-bg type=checkbox checked> 去除纯色背景</label>
+   <p class=help>竖版 3:4，透明 PNG 保留透明效果。</p>
+ </div></div>
+ <input id=file type=file accept=image/* hidden>
+</div>
+</section>
+
+ <div class=crop id=cropper hidden>
+   <canvas id=cropcanvas></canvas>
+   <label>缩放</label><input id=zoom type=range min=100 max=250 value=100>
+   <label>水平位置</label><input id=panx type=range min=-100 max=100 value=0>
+   <label>垂直位置</label><input id=pany type=range min=-100 max=100 value=0>
+   <div id=bg-controls><label for=bg-tolerance>背景去除强度</label><input id=bg-tolerance type=range min=8 max=80 value=32></div>
+   <div class=actions><button id=applycrop class=primary>应用并上传</button><button id=cancelcrop class=secondary>取消</button></div>
+ </div>
+
+<section class=step-panel id=step-network data-step=0>
+
+
+<div class=card>
+ <div class=field><label for=ssid>附近 Wi-Fi</label>
+   <div class=row><select id=ssid aria-label='选择附近 Wi-Fi'><option value=''>先扫描附近网络</option></select><button type=button class=secondary id=scan style="min-height:48px;width:auto;padding:12px 18px">扫描</button></div>
+ </div>
+ <div class=field><label for=password>Wi-Fi 密码</label><input id=password type=password maxlength=64 autocomplete=new-password></div>
+ <div class=field><label for=place>常驻地点</label>
+   <input id=place class=location-search list=place-options maxlength=40 placeholder='输入或选择城市'>
+   <datalist id=place-options><option value='澳门'></option><option value='香港'></option><option value='广州'></option><option value='深圳'></option><option value='北京'></option><option value='上海'></option></datalist>
+   <p class=help>天气数据目前支持澳门、香港、广州、深圳、北京、上海。</p>
+ </div>
+</div>
+</section>
+
+<section class=step-panel id=step-qr data-step=2 hidden>
+<div class=card>
+ <div class=field-title>个人名片 / 二维码（240×320）</div>
+ <div class=preview><img class=qr id=qrpreview alt=个人名片预览 hidden><div class=col>
+   <button type=button class=secondary id=qrpick>上传个人名片</button>
+   <p class=help>名片或二维码将按 240 × 320 全屏显示，默认保留原图全部内容。</p>
+ </div></div>
+ <input id=qrfile type=file accept=image/* hidden>
+</div>
+<div class=card>
+ <div class=field-title>资料同步</div>
+ <div class=actions style="margin-top:8px"><button type=button class=secondary id=export>导出 JSON</button><button type=button class=secondary id=import>导入 JSON</button></div>
+ <p class=help>导出文件包含工牌资料与常驻地点，不包含 Wi-Fi 密码。</p>
+ <input id=profile-file type=file accept=application/json,.json hidden>
+</div>
+</section>
+
+<section class=step-panel id=step-extras data-step=3 hidden>
+ <div class=card>
+  <div class=field-title>主页校徽</div>
+  <img id=logopreview alt=校徽预览 hidden style="width:100%;max-width:240px;background:#050607">
+  <p class=help>建议使用 240 × 66 的横图，透明区域按工牌深色背景显示。</p>
+  <div class=actions><button type=button class=secondary id=logopick>上传校徽</button>
+  <button type=button class=secondary id=logoreset>恢复默认</button></div>
+  <input id=logofile type=file accept=image/* hidden>
+ </div>
+</section>
+
+<div id=msg class=status role=status></div>
+<div class=step-actions><button type=button id=prev class=secondary>上一步</button><button type=button id=next class=primary>下一步</button><button id=save class=primary hidden>保存设置</button></div>
+<button type=button id=reload class=text-button style="display:block;margin:6px auto 0">重新读取</button>
+<p class=note>手机提示“无互联网”时，请选择继续使用此网络。</p>
+</main>
+<script>
+const $=x=>document.getElementById(x),keys=['name','english','id','phone','email','institute','degree'];let activeStep=0, choosingImage=false;
+function msg(t,err){let m=$('msg');m.textContent=t;m.dataset.error=err?'true':'false'}
+function showStep(n){if(choosingImage)return;activeStep=Math.max(0,Math.min(3,n));document.querySelectorAll('.step-panel').forEach(p=>p.hidden=Number(p.dataset.step)!==activeStep);document.querySelectorAll('.step-nav button').forEach((b,i)=>{if(i===activeStep)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('prev').hidden=activeStep===0;$('next').hidden=activeStep===3;$('save').hidden=activeStep<2;msg('')}
+document.querySelectorAll('.step-nav button').forEach(b=>b.onclick=()=>showStep(Number(b.dataset.step)));$('prev').onclick=()=>showStep(activeStep-1);$('next').onclick=()=>showStep(activeStep+1);
+function rgbToCanvas(b,w,h,el){let c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d'),im=x.createImageData(w,h);
+ for(let i=0,j=0;i<b.length;i+=2,j+=4){let v=b[i]|(b[i+1]<<8);im.data[j]=(v>>11)<<3;im.data[j+1]=((v>>5)&63)<<2;im.data[j+2]=(v&31)<<3;im.data[j+3]=255}
+ x.putImageData(im,0,0);el.src=c.toDataURL()}
+async function showAvatar(){let r=await fetch('/api/avatar');if(!r.ok)return;rgbToCanvas(new Uint8Array(await r.arrayBuffer()),90,120,$('preview'))}
+const CARD_WIDTH=240, CARD_HEIGHT=320;
+async function showQr(){
+ const response=await fetch('/api/qr',{cache:'no-store'});
+ if(!response.ok)return;
+ const pixels=new Uint8Array(await response.arrayBuffer());
+ if(pixels.length!==CARD_WIDTH*CARD_HEIGHT*2)throw Error('名片尺寸不符');
+ const preview=$('qrpreview');
+ rgbToCanvas(pixels,CARD_WIDTH,CARD_HEIGHT,preview);
+ preview.hidden=false;
+}
+async function showLogo(){
+ const r=await fetch('/api/logo',{cache:'no-store'});
+ if(!r.ok)return;
+ const b=new Uint8Array(await r.arrayBuffer());
+ if(b.length!==240*66*2)throw Error('校徽尺寸不符');
+ rgbToCanvas(b,240,66,$('logopreview'));
+ $('logopreview').hidden=false;
+}
+async function load(){let r=await fetch('/api/status');if(!r.ok)throw Error('读取失败');let p=await r.json();
+ keys.forEach(k=>$(k).value=p[k]||'');$('ssid').dataset.saved=p.ssid||'';
+ $('password').placeholder=p.password_saved?'已保存；不修改可留空':'请输入 Wi-Fi 密码';
+ $('place').value=p.place||'澳门';
+ if(p.ssid){$('ssid').replaceChildren(new Option(p.ssid+'（已保存）',p.ssid));$('ssid').value=p.ssid}
+ $('wifi-state').textContent=p.wifi_connected?('Wi-Fi 已连接'+(p.ssid?'：'+p.ssid:'')):'Wi-Fi 未连接';
+ $('wifi-state').className='pill'+(p.wifi_connected?'':' bad');
+ $('weather-state').textContent='天气：'+(p.weather||'等待获取');
+ $('weather-state').className='pill'+(p.weather_ready?'':' bad');
+  if(p.avatar)await showAvatar();if(p.qr)await showQr();if(p.logo)await showLogo();showStep(0);scanWifi()}
+function cropImage(file,width,height,avatar,logo){
+ return new Promise((resolve,reject)=>{
+  const source=URL.createObjectURL(file), image=new Image();
+  image.onload=()=>{
+   URL.revokeObjectURL(source);
+   const editor=$('cropper'), canvas=$('cropcanvas');
+   canvas.width=width;
+   canvas.height=height;
+   const context=canvas.getContext('2d');
+   const fit=avatar ? Math.max(width/image.width,height/image.height)
+                    : Math.min(width/image.width,height/image.height);
+   const sliders=['zoom','panx','pany'];
+   $('zoom').value=100;
+   $('panx').value=$('pany').value=0;
+   $('bg-controls').hidden=!avatar;
+   // Keep the editor directly below the section that opened it.
+   $(logo?'step-extras':avatar?'step-profile':'step-qr').after(editor);
+   editor.hidden=false;
+   function draw(){
+    const scale=fit*Number($('zoom').value)/100;
+    const drawWidth=image.width*scale, drawHeight=image.height*scale;
+    const offsetX=(width-drawWidth)*(0.5+Number($('panx').value)/200);
+    const offsetY=(height-drawHeight)*(0.5+Number($('pany').value)/200);
+    context.clearRect(0,0,width,height);
+    if(logo){
+     context.fillStyle='#050607';
+     context.fillRect(0,0,width,height);
+    }else if(!avatar){
+     context.fillStyle='#fff';
+     context.fillRect(0,0,width,height);
+    }
+    context.drawImage(image,offsetX,offsetY,drawWidth,drawHeight);
+   }
+   sliders.forEach(id=>$(id).oninput=draw);
+   draw();
+   editor.scrollIntoView({block:'start'});
+   $('cancelcrop').onclick=()=>{editor.hidden=true;reject(Error('已取消'))};
+   $('applycrop').onclick=()=>{editor.hidden=true;resolve(canvas)};
+  };
+  image.onerror=()=>{URL.revokeObjectURL(source);reject(Error('图片无法读取'))};
+  image.src=source;
+ });
+}
+async function prepareUpload(file,w,h,url,avatar){let logo=url==='/api/logo';let c=await cropImage(file,w,h,avatar,logo),x=c.getContext('2d'),im=x.getImageData(0,0,w,h),p=im.data;
+ if(avatar&&$('remove-bg').checked){let pts=[[0,0],[w>>1,0],[w-1,0],[0,h>>1],[w-1,h>>1],[0,h-1],[w>>1,h-1],[w-1,h-1]],bg=null;
+  for(let q of pts){let k=(q[1]*w+q[0])*4;if(p[k+3]>200){bg=[p[k],p[k+1],p[k+2]];break}}
+  if(bg){let tolerance=+$('bg-tolerance').value;for(let i=0;i<p.length;i+=4)if(p[i+3]>0&&Math.max(Math.abs(p[i]-bg[0]),Math.abs(p[i+1]-bg[1]),Math.abs(p[i+2]-bg[2]))<tolerance)p[i+3]=0}}
+ let b=new Uint8Array(w*h*2);for(let i=0,j=0;i<p.length;i+=4,j+=2){let a=p[i+3]/255,r=Math.round(p[i]*a),g=Math.round(p[i+1]*a),bl=Math.round(p[i+2]*a);let v=((r>>3)<<11)|((g>>2)<<5)|(bl>>3);b[j]=v&255;b[j+1]=v>>8}
+ await uploadImage(url,b);
+ const preview=$(logo?'logopreview':avatar?'preview':'qrpreview');
+ rgbToCanvas(b,w,h,preview);
+ preview.hidden=false;
+}
+async function uploadImage(url,bytes){
+ msg('正在上传，请保持页面打开…');
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),30000);
+ try{
+  const response=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/octet-stream'},body:bytes,signal:controller.signal});
+  if(!response.ok)throw Error((await response.text())||('HTTP '+response.status));
+  msg('上传完成，工牌已保存图片。');
+ }finally{clearTimeout(timeout)}
+}
+$('pick').onclick=()=>$('file').click();
+function pickImage(event,width,height,url,avatar){
+ const input=event.target, file=input.files[0];
+ input.value='';
+ if(!file||choosingImage)return;
+ choosingImage=true;
+ const logo=url==='/api/logo';const button=$(logo?'logopick':avatar?'pick':'qrpick');
+ button.disabled=true;
+ msg('');
+ prepareUpload(file,width,height,url,avatar)
+  .catch(error=>{if(error.message!=='已取消')msg((logo?'校徽':avatar?'头像':'名片')+'上传失败：'+error.message,true)})
+  .finally(()=>{choosingImage=false;button.disabled=false});
+}
+$('file').onchange=event=>pickImage(event,90,120,'/api/avatar',true);
+$('qrpick').onclick=()=>$('qrfile').click();
+$('qrfile').onchange=event=>pickImage(event,CARD_WIDTH,CARD_HEIGHT,'/api/qr',false);
+$('scan').onclick=scanWifi;
+$('logopick').onclick=()=>$('logofile').click();
+$('logofile').onchange=event=>pickImage(event,240,66,'/api/logo',false);
+$('logoreset').onclick=async()=>{
+ try{await uploadImage('/api/logo',new Uint8Array(0));$('logopreview').hidden=true;msg('已恢复默认校徽。')}
+ catch(e){msg(e.message,true)}
+};
+async function scanWifi(){let b=$('scan');b.disabled=true;b.textContent='扫描中…';
+ try{let r=await fetch('/api/wifi-scan');if(!r.ok)throw Error(await r.text());let a=await r.json(),s=$('ssid'),old=s.value||s.dataset.saved;
+  s.replaceChildren(new Option('选择 Wi-Fi',''));a.forEach(n=>s.add(new Option(n.ssid+' ('+n.rssi+' dBm)',n.ssid)));
+  if([...s.options].some(o=>o.value===old))s.value=old;if(activeStep===1)msg(a.length?a.length+' 个附近网络':'未发现网络，请重试')}
+ catch(e){if(activeStep===1)msg('扫描失败：'+e.message,true)}finally{b.disabled=false;b.textContent='重新扫描'}}
+$('export').onclick=async()=>{let r=await fetch('/api/status');if(!r.ok)return;let p=await r.json(),data={};keys.forEach(k=>data[k]=p[k]||'');data.place=p.place||'';
+ let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='passport-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg('已导出')}
+$('import').onclick=()=>$('profile-file').click();
+$('profile-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let p=JSON.parse(await f.text());keys.forEach(k=>{if(typeof p[k]==='string')$(k).value=p[k]});
+ if(typeof p.place==='string')$('place').value=p.place;
+ msg('已载入，请检查后保存')}catch(e){msg('导入失败：JSON 无效',true)}}
+ $('save').onclick=async()=>{let p={};keys.forEach(k=>p[k]=$(k).value);let ssid=$('ssid').value||$('ssid').dataset.saved,place=$('place').value.trim();if(!ssid){showStep(0);msg('先扫描并选择 Wi-Fi 网络。',true);return}if(!place){showStep(0);msg('请输入常驻地点。',true);return}$('save').disabled=true;
+ let profileSaved=false,networkSaved=false;
+ try{msg('正在保存个人资料…');let r=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw Error('个人资料：'+await r.text());profileSaved=true;
+  msg('个人资料已保存，正在保存网络设置…');r=await fetch('/api/network',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ssid,password:$('password').value,place})});
+  if(!r.ok)throw Error('网络设置：'+await r.text());networkSaved=true;$('password').value='';msg('资料和网络设置已保存，正在等待 Wi-Fi 连接…');let connected=false;for(let i=0;i<20;i++){await new Promise(resolve=>setTimeout(resolve,1500));try{let status=await fetch('/api/status',{cache:'no-store'}).then(x=>{if(!x.ok)throw Error();return x.json()});if(status.wifi_connected){$('wifi-state').textContent='Wi-Fi 已连接：'+ssid;$('wifi-state').className='pill';msg('设置已完成，可以关闭此页面。');connected=true;break}}catch(e){msg('设置已保存，工牌热点暂时断开；请重新连接后查看网络状态。',true)}}
+  if(!connected)msg('设置已保存；Wi-Fi 连接尚未确认，请检查网络密码和工牌状态。',true)}
+ catch(e){let prefix=networkSaved?'设置已保存，状态暂时无法确认：':profileSaved?'个人资料已保存，网络设置尚未确认：':'个人资料保存未确认：';msg(prefix+(e.message==='Failed to fetch'?'连接工牌中断，请重新连接热点并检查保存结果。':e.message),true)}finally{$('save').disabled=false}}
+$('reload').onclick=()=>load().catch(e=>msg(e.message,true));
+async function syncTime(){await fetch('/api/time',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({epoch:Math.floor(Date.now()/1000)})})}
+syncTime().catch(()=>{});setInterval(()=>syncTime().catch(()=>{}),300000);
+load().catch(e=>msg(e.message,true));
+</script></body></html>
